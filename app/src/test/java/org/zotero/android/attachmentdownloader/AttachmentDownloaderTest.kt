@@ -63,6 +63,7 @@ class AttachmentDownloaderTest {
             unzipper = mockk(),
             webDavController = mockk(),
             sessionStorage = sessionStorage,
+            linkedFileResolver = mockk(relaxed = true),
         )
         sut.init(userId = 1L)
     }
