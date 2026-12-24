@@ -229,24 +229,8 @@ internal class AllItemsViewModel @Inject constructor(
     }
 
     private fun maybeShowAppUpdateDialog() {
-        val doNotShowAppUpdateBannerBeforeTime = defaults.getDoNotShowAppUpdateBannerBeforeTime()
-
-        if (updateSuggestionUseCase.wasDownloadedFromGooglePlayStore()
-            || System.currentTimeMillis() < doNotShowAppUpdateBannerBeforeTime) {
-            return
-        }
-        viewModelScope.launch {
-            val newestAppVersionFromManifest =
-                updateSuggestionUseCase.getNewestAppVersionFromManifest()
-            if (updateSuggestionUseCase.shouldShowUpdateAppDialog(newestAppVersionFromManifest)) {
-                updateState {
-                    copy(
-                        appUpdateBannerPayload = newestAppVersionFromManifest!!,
-                        shouldShowAppUpdateBanner = true
-                    )
-                }
-            }
-        }
+        // Disabled in this fork so sideloaded builds do not prompt to install the official Zotero APK.
+        return
     }
 
     override fun show(attachment: Attachment, parentKey: String?, library: Library) {
